@@ -1,19 +1,18 @@
 ---
-name: "explore"
-description: "Step 1 of explore→design→tasks→implement: map the problem space, resolve ambiguity, and write the desired behavior as requirements with scenarios."
+name: "propose"
+description: "Map the problem space, resolve ambiguity, and write the desired behavior as requirements with scenarios in proposal.md."
 disable-model-invocation: true
 ---
 
-# /explore
+# /propose
 
-This is step 1 of the `/explore` → `/design` → `/tasks` → `/implement` workflow. Its job is to understand the problem, resolve every ambiguity, and pin down the desired behavior. Do not design interfaces or write code in this step.
+Understand the problem, resolve every ambiguity, and pin down the desired behavior. Do not design interfaces or write code in this step.
 
-## Working folder (shared by all four steps)
+## Working folder
 
 - The artifacts are temporary. They live in `.martian/changes/<change-slug>/` at the repo root and are never committed.
 - On first use, make sure `.martian/changes/` is listed in `.git/info/exclude`. Do not edit `.gitignore`, which would need a commit.
-- Running the next command means the user accepts the previous step's artifact. Do not ask for approval separately.
-- If the user asks for changes, revise the artifact. If it has to change after a later step has run, add a `## Changelog` entry.
+- If the user asks for changes, revise `proposal.md`. If it has to change after `design.md` exists, add a `## Changelog` entry.
 
 ## Steps
 
@@ -27,10 +26,10 @@ This is step 1 of the `/explore` → `/design` → `/tasks` → `/implement` wor
    - what is out of scope
 
    Keep asking until nothing that affects behavior is left to guess.
-4. **Write `explore.md`** using the format below.
-5. **Stop.** Summarize it for the user and suggest `/design` as the next step.
+4. **Write `proposal.md`** using the format below.
+5. **Stop.** Summarize it for the user.
 
-## `explore.md` format
+## `proposal.md` format
 
 ```markdown
 # <Change title>
@@ -59,10 +58,10 @@ The system SHALL ...
 ## Out of scope
  
 ## Decisions
-Each behavioral choice: what was chosen, the alternatives considered, and why. This section is copied into the PR description later, so write it for a code reviewer.
+Each behavioral choice: what was chosen, the alternatives considered, and why. Write it for a code reviewer.
  
 ## Open questions
-This list must be empty before you suggest `/design`.
+This list must be empty before you stop.
 ```
 
 ## Rules
@@ -70,4 +69,4 @@ This list must be empty before you suggest `/design`.
 - Tag every requirement `ADDED`, `MODIFIED`, or `REMOVED`.
 - Every requirement needs at least one scenario. Include the failure and edge-case scenarios, not just the happy path.
 - Scenarios must be concrete enough to turn into a test. Use specific values, not "valid input".
-- Describe behavior only. Do not name types, tables, endpoints, or classes. That is `/design`'s job.
+- Describe behavior only. Do not name types, tables, endpoints, or classes.
